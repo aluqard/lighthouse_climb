@@ -137,4 +137,9 @@ it the board can panic while it looks for the button module
 ([esp-idf issue 19204](https://github.com/espressif/esp-idf/issues/19204)). Remove it once the
 pinned ESP-IDF contains that fix; the build stops with a message when the driver has changed.
 
+`mosaico-ideas.json` and `listing/` are the entry in the [IDEA Center](https://mosaico.ai/en/software):
+`tools/art/listing_art.py` draws its pictures, `tools/art/listing_text.py` bakes the texts for the
+device. `python mosaico.py project package --project projects/tidewick --output FILE.zip` packs them
+with the built `.irisfw`.
+
 Format rules and hook setup are in `tools/quality/`.

@@ -1,0 +1,24 @@
+{
+  "schema": "mosaico-ideas/project-release/1",
+  "project": {
+    "title": "Lighthouse Climb · 灯塔攀登",
+    "content_type": "software",
+    "category_id": 26,
+    "tags": ["Game", "Raylib Lite", "Interaction module", "Touch"],
+    "external_links": [
+      {"label": "Source code", "url": "https://github.com/aluqard/lighthouse_climb", "platform": "github"}
+    ]
+  },
+  "firmware": "build/tidewick-system-update.irisfw",
+  "website": {
+    "readme": "listing/readme.md",
+    "covers": ["listing/cover.png", "listing/modes.png", "listing/colors.png"]
+  },
+  "device": {
+    "default_locale": "en",
+    "presentations": {
+      "zh-CN": {"mode": "prebuilt", "display": "listing/device/zh-CN/display.json"},
+      "en": {"mode": "prebuilt", "display": "listing/device/en/display.json"}
+    }
+  }
+}

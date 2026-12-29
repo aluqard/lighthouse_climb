@@ -10,6 +10,10 @@ set(RAYLIB_LITE_BSP_DIR "${MOSAICO_BSP_ROOT}")
 set(RAYLIB_LITE_UTILS_DIR "${MOSAICO_UTILS_ROOT}")
 set(RAYLIB_LITE_GAME_DIR "${CMAKE_CURRENT_LIST_DIR}")
 include("${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/raylib_lite_iris_app.cmake")
+# ESP-IDF hides its own folder and this one from the paths in the firmware. Hide the workspace
+# too: a published firmware should not name folders of the PC that built it.
+get_filename_component(WORKSPACE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+idf_build_set_property(COMPILE_OPTIONS "-fmacro-prefix-map=${WORKSPACE_ROOT}=/WORKSPACE" APPEND)
 project(tidewick VERSION 0.1.0)
 raylib_lite_iris_link_game_board()
 include("${CMAKE_CURRENT_LIST_DIR}/cmake/i2c_master_fix.cmake")
