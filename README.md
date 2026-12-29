@@ -143,3 +143,9 @@ device. `python mosaico.py project package --project projects/tidewick --output 
 with the built `.irisfw`.
 
 Format rules and hook setup are in `tools/quality/`.
+
+## License
+
+[Apache License 2.0](LICENSE). The glyphs baked into `components/app_game_view/art_data.c` and
+`listing/device/` come from Noto Sans KR, SC and JP and stay under the
+[SIL Open Font License 1.1](https://openfontlicense.org).
