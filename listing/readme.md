@@ -12,7 +12,21 @@ Plug the Interaction module into the **right** slot, then turn the board clockwi
 - **Right button**: climb one step ahead
 - **AI button**: pause and open the settings
 
-**No button module?** Hold the board the same way and touch the left or right half of the screen.
+## With or without the button module
+
+The game notices by itself whether the Interaction module is plugged in. The rules, modes and records are the same either way.
+
+| | With the module | Without the module |
+| --- | --- | --- |
+| Climb | Press the left or right button | Touch the left or right half of the screen |
+| Menus | Left button: next row, right button: select | Touch a row or a drawn button |
+| Feedback | The light beneath the pressed button turns on | The touched area lights up on the screen |
+| Next-button hint (Classic, Calm) | Light beneath the button | Drawn on the screen |
+| Touching the screen in a game | Pauses, touch again to go on | Climbs |
+| AI button | Pause and settings | Pause and settings |
+
+- **Without the module**, hold the board the same way up. Tinted areas on the screen show where to touch.
+- **Unplugged during a game?** The game pauses. Touch the screen to go on by touch, or plug the module back in to go on with the buttons. If you were already climbing, a 3 second countdown comes first.
 
 ## Three modes
 
@@ -45,7 +59,21 @@ Source code: [github.com/aluqard/lighthouse_climb](https://github.com/aluqard/li
 - **右键**：朝当前方向登上一级
 - **AI 键**：暂停并打开设置
 
-**没有按键模块？** 用同样的方向拿着主板，触摸屏幕的左半边或右半边即可。
+## 有无按键模块的区别
+
+游戏会自动识别是否插入了交互模块。两种情况下，规则、模式和记录都相同。
+
+| | 有模块 | 没有模块 |
+| --- | --- | --- |
+| 攀登 | 按左键或右键 | 触摸屏幕的左半边或右半边 |
+| 菜单 | 左键：下一项，右键：选择 | 触摸选项或屏幕上的按钮 |
+| 反馈 | 按下的按键下方的灯亮起 | 屏幕上触摸的区域亮起 |
+| 下一步提示（经典，平静） | 按键下方的灯 | 显示在屏幕上 |
+| 游戏中触摸屏幕 | 暂停，再次触摸则继续 | 攀登 |
+| AI 键 | 暂停并打开设置 | 暂停并打开设置 |
+
+- **没有模块时**，主板的方向保持不变。屏幕上的半透明区域会标出触摸位置。
+- **游戏中拔出模块？** 游戏会暂停。触摸屏幕可以改用触摸继续，重新插入模块则用按键继续。如果已经开始攀登，会先倒数 3 秒。
 
 ## 三种模式
 

@@ -21,12 +21,25 @@ until the module is **below** the screen.
 | Right | Climb one step ahead | Choose a mode | Use the row, or go back | Play again |
 | AI button of the board | Pause and open the settings, again: go on | Settings | Title | Title |
 
-### Without the button module
+### With or without the button module
 
-Hold the board the same way and touch the screen instead: the left half is the left button,
-the right half the right one, and two thumbs may overlap. In menus touch a row or a drawn
-key. While climbing, the lower part of both halves is tinted in the color of its button and
-lights up when touched. The AI button pauses and opens the settings. Gentle basic games draw the key to press next.
+The game notices by itself whether the module is plugged in. Rules, modes and records are the
+same either way; hold the board the same way up.
+
+| | With the module | Without the module |
+| --- | --- | --- |
+| Climb | Left or right button | Touch the left or right half of the screen; two thumbs may overlap |
+| Menus | Left: next row, right: use it | Touch a row or a drawn key |
+| Feedback | The LED beneath the held button | The lower part of both halves is tinted in the color of its button and lights up when touched |
+| Next button in gentle basic games | The LED beneath it | The key is drawn on the screen |
+| Touching the screen in a game | Pauses and resumes | Climbs |
+| AI button | Pauses and opens the settings | The same |
+
+- Unplugged during a game: the game pauses and says so. Touching the screen goes on by touch,
+  plugging the module in again goes on with the buttons. Both wait for a 3 second countdown
+  once the climb has begun.
+- Plugged in during a touch game: the buttons take over after the same countdown.
+- While the settings are open or the game was already paused, plugging in does not resume it.
 
 ### Basic mode
 
@@ -70,8 +83,6 @@ lights up when touched. The AI button pauses and opens the settings. Gentle basi
 - The AI button pauses and opens the settings: volume, brightness, language, main menu and
   resume. Difficulty is missing there, because records belong to it. A game left through
   "main menu" keeps its record; pressing the AI button again goes on.
-- With the module, touching the screen pauses and resumes. Unplugging it pauses the game;
-  plugging it in again or touching the screen goes on after a 3 second countdown.
 - The title and settings screens show the battery level: green with a bolt while
   charging, red at 15 % or less.
 - Settings: difficulty (basic mode only), volume (off, 20-100 %), screen brightness (20-100 %)
