@@ -12,7 +12,7 @@
   "firmware": "build/tidewick-system-update.irisfw",
   "website": {
     "readme": "listing/readme.md",
-    "covers": ["listing/cover.png", "listing/modes.png", "listing/colors.png"]
+    "covers": ["listing/cover.png", "listing/modes.png", "listing/controls.png", "listing/colors.png"]
   },
   "device": {
     "default_locale": "en",

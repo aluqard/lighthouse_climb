@@ -16,6 +16,8 @@ Plug the Interaction module into the **right** slot, then turn the board clockwi
 
 The game notices by itself whether the Interaction module is plugged in. The rules, modes and records are the same either way.
 
+![The buttons with and without the module](controls.png)
+
 | | With the module | Without the module |
 | --- | --- | --- |
 | Climb | Press the left or right button | Touch the left or right half of the screen |
@@ -62,6 +64,8 @@ Source code: [github.com/aluqard/lighthouse_climb](https://github.com/aluqard/li
 ## 有无按键模块的区别
 
 游戏会自动识别是否插入了交互模块。两种情况下，规则、模式和记录都相同。
+
+![有无按键模块时的操作](controls.png)
 
 | | 有模块 | 没有模块 |
 | --- | --- | --- |

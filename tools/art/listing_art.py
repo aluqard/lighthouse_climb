@@ -3,7 +3,7 @@
 
 Usage: python tools/art/listing_art.py SHOTS
 SHOTS holds English 480x480 pictures of the game: classic, lantern, challenge, kelp, aurora,
-dawn and night (.png). Fonts are the ones of bake_art.py.
+dawn, night and touch, played without the module (.png). Fonts are the ones of bake_art.py.
 """
 import math
 import random
@@ -19,6 +19,8 @@ KR = "C:/Windows/Fonts/NotoSansKR-VF.ttf"
 SC = str(art.ROOT / "tools/art/fonts/sc/NotoSansSC-VF.ttf")
 W, H = 1600, 900
 NIGHT = ("#0B1238", "#2C3F86", "#1B2A66", "#0E6E7C", "#0A5162", "#BFF3E6")  # harbour night
+MINT = "#8FE0B4"  # the left button on the screen, as in the game
+SHELL = "#EFEBE3"
 AA = 2  # supersampling of the scenery
 
 
@@ -201,6 +203,82 @@ def places(shots):
     image.save(OUT / "colors.png", optimize=True)
 
 
+def rounded(image, box, radius, fill, border=None, width=0):
+    """A smooth rounded rectangle."""
+    x0, y0, x1, y1 = box
+    big = Image.new("RGBA", ((x1 - x0) * 4, (y1 - y0) * 4))
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, big.width - 1, big.height - 1), radius * 4, fill=fill,
+                                          outline=border, width=width * 4)
+    big = big.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    image.paste(big, (x0, y0), big)
+
+
+def badge(image, x, y, kind, radius):
+    """The round sign of a key: 0 turn, 1 climb, 2 the AI button."""
+    rounded(image, (x - radius, y - radius, x + radius, y + radius), radius, (MINT, art.FLAME, "#FFFFFF")[kind])
+    if kind == 2:
+        ImageDraw.Draw(image).text((x, y), "AI", font=font(KR, round(radius * .95), 900), fill=art.INK, anchor="mm")
+    else:
+        sprite(image, lambda: art.key_icon(kind == 0), x, y, radius / 17)
+
+
+def board(image, shot, x, y, size):
+    """The core unit held for playing; its AI button is on the right side, near the lower end."""
+    rounded(image, (x + size - 6, y + round(size * .70), x + size + 9, y + round(size * .90)), 6, "#FFFFFF")
+    rounded(image, (x, y, x + size, y + size), 34, SHELL)
+    rim = 13
+    picture, mask = screen(shot, size - 2 * rim, round(size * .1))
+    image.paste(picture, (x + rim, y + rim), mask)
+    badge(image, x + size + 40, y + round(size * .80), 2, 24)
+
+
+def module(image, x, y, size):
+    """The Interaction module below the screen: four LEDs, the two buttons, the motion sensor."""
+    height = round(size * .86)
+    rounded(image, (x, y, x + size, y + height), 30, SHELL)
+    for i in range(4):
+        at = x + round(size * (.14 + .24 * i))
+        rounded(image, (at - 8, y + 17, at + 8, y + 33), 4, "#B9B4AA")
+    key = round(size * .33)
+    for i, color in enumerate((MINT, art.FLAME)):
+        middle, top = x + round(size * (.27 + .46 * i)), y + 58
+        glow(image, middle, top + key // 2, round(key * .78), color, .95)
+        rounded(image, (middle - key // 2, top, middle - key // 2 + key, top + key), 20, "#FFFFFF", color, 7)
+        badge(image, middle, top + key // 2, i, 36)
+    rounded(image, (x + size // 2 - 38, y + height - 66, x + size // 2 + 38, y + height + 10), 38, "#FFFFFF", "#D8D2C6", 3)
+
+
+def controls(shots):
+    image = gradient((W, H), NIGHT[0], NIGHT[1])
+    sky(image, 70, 12, [(40, 20, 1560, 130), (520, 150, 1120, 800), (1100, 500, 1520, 660)])
+    sea(image, 868, 34, NIGHT, .6)
+    size, top = 350, 142
+    left, right = 88, 1130
+    board(image, shots / "classic.png", left, top, size)
+    module(image, left, top + size + 6, size)
+    board(image, shots / "touch.png", right, top, size)
+    for kind in (0, 1):  # over the small signs that the game draws there
+        badge(image, right + (295 if kind else 55), top + 290, kind, 28)
+    draw = ImageDraw.Draw(image)
+    for x, name, chinese in ((left, "With the module", "有按键模块"), (right, "Without it: touch", "没有模块：触摸")):
+        draw.text((x + size / 2, 66), name, font=font(KR, 38, 800), fill="#FFFFFF", anchor="ms")
+        draw.text((x + size / 2, 112), chinese, font=font(SC, 30, 700), fill=art.FLAME, anchor="ms")
+    rows = (("Turn and climb", "转身并登上一级", "Left button, or left half of the screen"),
+            ("Climb ahead", "朝前方登上一级", "Right button, or right half of the screen"),
+            ("Pause and settings", "暂停并打开设置", "AI button on the right side, near the bottom"))
+    for i, (name, chinese, where) in enumerate(rows):
+        y = 230 + i * 190
+        badge(image, 592, y, i, 40)
+        draw.text((652, y - 14), name, font=font(KR, 38, 800), fill="#FFFFFF", anchor="ls")
+        draw.text((652, y + 28), chinese, font=font(SC, 30, 700), fill=art.FLAME, anchor="ls")
+        draw.text((652, y + 66), where, font=font(KR, 22, 600), fill="#D6E2FF", anchor="ls")
+    draw.text((left + size + 20, 770), "The light of a button turns on while you press it.", font=font(KR, 24, 600),
+              fill="#D6E2FF", anchor="ls")
+    for i, line in enumerate(("Touched areas light up.", "Unplugged in a game? It pauses,", "then goes on by touch.")):
+        draw.text((right + size / 2, 560 + i * 36), line, font=font(KR, 24, 600), fill="#D6E2FF", anchor="ms")
+    image.save(OUT / "controls.png", optimize=True)
+
+
 def icon():
     size = 512
     image = gradient((size, size), NIGHT[0], NIGHT[1])
@@ -223,4 +301,5 @@ if __name__ == "__main__":
     cover()
     modes(folder)
     places(folder)
+    controls(folder)
     icon()

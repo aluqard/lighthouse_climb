@@ -26,6 +26,8 @@ until the module is **below** the screen.
 The game notices by itself whether the module is plugged in. Rules, modes and records are the
 same either way; hold the board the same way up.
 
+![The buttons with and without the module](listing/controls.png)
+
 | | With the module | Without the module |
 | --- | --- | --- |
 | Climb | Left or right button | Touch the left or right half of the screen; two thumbs may overlap |
